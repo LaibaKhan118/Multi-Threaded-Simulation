@@ -16,7 +16,6 @@ A console-based simulation of the classical **Producer–Consumer problem** (bou
 - [Sample Output](#-sample-output)
 - [Configuration](#-configuration)
 - [Troubleshooting](#-troubleshooting)
-- [Key Concepts](#-key-concepts)
 
 ---
 
@@ -130,8 +129,8 @@ producer-consumer/
 ### Clone the repository
 
 ```bash
-git clone https://github.com/<your-username>/producer-consumer.git
-cd producer-consumer
+git clone https://github.com/<your-username>/Multi-Threaded-Simulation.git
+cd Multi-Threaded-Simulation
 ```
 
 ### Build with Make
@@ -143,7 +142,7 @@ make
 ### Or build manually with GCC
 
 ```bash
-gcc -Wall -o pc pc.c -lpthread
+gcc -Wall -o main main.c -lpthread
 ```
 
 > 💡 The `-lpthread` flag is **essential** — it links the POSIX threads library. Without it you'll get `undefined reference to pthread_create` linker errors.
@@ -155,7 +154,7 @@ gcc -Wall -o pc pc.c -lpthread
 Run the executable:
 
 ```bash
-./pc
+./main
 ```
 
 The program will prompt you to enter:
@@ -243,29 +242,15 @@ All parameters are entered at runtime, so you can easily experiment with differe
 ## 🛠️ Troubleshooting
 
 **Problem:** `undefined reference to pthread_create` when compiling.
-**Solution:** You forgot the `-lpthread` flag. Use `gcc -Wall -o pc pc.c -lpthread`.
+**Solution:** You forgot the `-lpthread` flag. Use `gcc -Wall -o main main.c -lpthread`.
 
-**Problem:** `permission denied` when running `./pc`.
-**Solution:** Make it executable with `chmod +x pc`.
+**Problem:** `permission denied` when running `./main`.
+**Solution:** Make it executable with `chmod +x main`.
 
 **Problem:** Program hangs and never finishes.
 **Solution:** Check your input values — all must be positive integers. The program divides total items evenly among consumers, so no thread should wait forever.
 
 **Problem:** `make: command not found`.
 **Solution:** Install build tools with `sudo apt install build-essential`.
-
----
-
-## 📚 Key Concepts
-
-If you're new to multi-threaded programming, these are the core ideas behind this project:
-
-- **Thread** — a unit of execution within a process that shares memory with other threads.
-- **Race condition** — a bug where the output depends on the unpredictable order of concurrent thread execution.
-- **Critical section** — a block of code that accesses shared data; only one thread may execute it at a time.
-- **Mutex (mutual exclusion lock)** — a binary lock that serialises access to a critical section.
-- **Semaphore** — a non-negative integer counter used for signalling between threads.
-- **Deadlock** — a state where two or more threads wait on each other forever.
-- **Circular buffer** — an array used as a queue where indices wrap around using `(i + 1) % N`.
 
 ---
