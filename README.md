@@ -1,8 +1,8 @@
 # Producer-Consumer Problem — Multi-Threaded Simulation
 
-A console-based simulation of the classical **Producer–Consumer problem** (bounded-buffer problem) using POSIX threads, a mutex, and two counting semaphores on Ubuntu Linux. Multiple producer threads generate data items and place them into a shared fixed-size buffer while multiple consumer threads remove and process those items — all safely synchronised to prevent race conditions, overflow, and underflow.
+A console-based simulation of the classical **Producer–Consumer problem** (bounded-buffer problem) using POSIX threads, a mutex, and two counting semaphores on Ubuntu Linux — built as a team project. Multiple producer threads generate data items and place them into a shared fixed-size buffer while multiple consumer threads remove and process those items — all safely synchronised to prevent race conditions, overflow, and underflow.
 
----
+> This repo is my personal copy of a team project.
 
 ## 📑 Table of Contents
 
