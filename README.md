@@ -1,9 +1,5 @@
 # Producer-Consumer Problem — Multi-Threaded Simulation
 
-![Language](https://img.shields.io/badge/Language-C-blue.svg)
-![Platform](https://img.shields.io/badge/Platform-Ubuntu%20Linux-orange.svg)
-![Threads](https://img.shields.io/badge/Library-POSIX%20pthreads-green.svg)
-
 A console-based simulation of the classical **Producer–Consumer problem** (bounded-buffer problem) using POSIX threads, a mutex, and two counting semaphores on Ubuntu Linux. Multiple producer threads generate data items and place them into a shared fixed-size buffer while multiple consumer threads remove and process those items — all safely synchronised to prevent race conditions, overflow, and underflow.
 
 ---
@@ -21,7 +17,6 @@ A console-based simulation of the classical **Producer–Consumer problem** (bou
 - [Configuration](#-configuration)
 - [Troubleshooting](#-troubleshooting)
 - [Key Concepts](#-key-concepts)
-- [License](#-license)
 
 ---
 
@@ -123,9 +118,9 @@ sudo apt install build-essential
 
 ```
 producer-consumer/
-├── pc.c          # Main C source code
-├── Makefile      # Build automation
-└── README.md     # This file
+├── main.c          # Main C source code
+├── Makefile        # Build automation
+└── README.md       # This file
 ```
 
 ---
@@ -272,17 +267,5 @@ If you're new to multi-threaded programming, these are the core ideas behind thi
 - **Semaphore** — a non-negative integer counter used for signalling between threads.
 - **Deadlock** — a state where two or more threads wait on each other forever.
 - **Circular buffer** — an array used as a queue where indices wrap around using `(i + 1) % N`.
-
----
-
-## 📄 License
-
-This project is released under the MIT License. Feel free to use, modify, and learn from it.
-
----
-
-## 👤 Author
-
-Created as part of an Operating Systems course project demonstrating concurrency and synchronisation in C.
 
 ---
